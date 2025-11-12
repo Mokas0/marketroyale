@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 214, 219, 220;
+  --background-end-rgb: 255, 255, 255;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground-rgb: 255, 255, 255;
+    --background-start-rgb: 0, 0, 0;
+    --background-end-rgb: 0, 0, 0;
+  }
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+      to bottom,
+      transparent,
+      rgb(var(--background-end-rgb))
+    )
+    rgb(var(--background-start-rgb));
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Card styles */
+.card {
+  @apply relative w-20 h-28 rounded-lg shadow-lg cursor-pointer transition-all duration-200;
+  @apply flex flex-col items-center justify-center;
+  @apply border-2 border-gray-300;
+}
+
+.card:hover {
+  @apply transform scale-110 shadow-xl;
+}
+
+.card.selected {
+  @apply border-yellow-400 ring-4 ring-yellow-300;
+}
+
+.card-red {
+  @apply bg-white text-card-red;
+}
+
+.card-black {
+  @apply bg-white text-card-black;
+}
+
+/* Joker card styles */
+.joker-card {
+  @apply relative w-24 h-32 rounded-lg shadow-lg cursor-pointer transition-all duration-200;
+  @apply flex flex-col items-center justify-center p-2;
+  @apply border-2;
+}
+
+.joker-common {
+  @apply bg-gray-200 border-gray-400;
+}
+
+.joker-rare {
+  @apply bg-blue-100 border-blue-400;
+}
+
+.joker-epic {
+  @apply bg-purple-100 border-purple-400;
+}
+
+.joker-legendary {
+  @apply bg-orange-100 border-orange-400;
+}
+
+.joker-mythic {
+  @apply bg-red-100 border-red-400;
+}
+

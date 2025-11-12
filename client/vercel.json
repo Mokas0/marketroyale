@@ -1,0 +1,9 @@
+{
+  "rewrites": [
+    {
+      "source": "/socket.io/:path*",
+      "destination": "https://your-backend-url.railway.app/socket.io/:path*"
+    }
+  ]
+}
+
